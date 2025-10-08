@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora de ROI gratuita para marketing imobiliário. Otimize captação de leads, aumente conversões e lucro da sua imobiliária com estratégias de marketing digital imobiliário da RedattoLAB.">
+    <meta name="keywords" content="calculadora roi imobiliário, marketing imobiliário, captação de leads imobiliários, roi marketing digital, conversão leads imobiliários, estratégia marketing imobiliária, anúncios imobiliários, vendas imóveis">
+    <title>Calculadora ROI Grátis - Marketing Imobiliário | RedattoLAB</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500;700&display=swap');
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            background: #000;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #084d6e 50%, #0a5a7d 100%);
+            z-index: -2;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #daa520 0%, transparent 70%);
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #0066ff 0%, transparent 70%);
+            top: 50%;
+            right: -10%;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #daa520 0%, transparent 70%);
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+        
+        :root {
+            --primary-bg: #084d6e;
+            --primary-color: #fff;
+            --secondary-color: #daa520;
+            --text-light-gray: #cccccc;
+            --accent-blue: #0066ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-logo {
+            padding: 40px 0;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header-logo img {
+            max-width: 350px;
+            height: auto;
+            filter: drop-shadow(0 4px 20px rgba(218, 165, 32, 0.3));
+            transition: all 0.4s ease;
+        }
+
+        .header-logo img:hover {
+            filter: drop-shadow(0 6px 30px rgba(218, 165, 32, 0.5));
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section-roi {
+            padding: 60px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content-roi {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text-roi {
+            animation: fadeInLeft 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-text-roi h1 {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-align: left;
+            color: var(--secondary-color);
+            font-weight: 800;
+            text-shadow: 0 2px 20px rgba(218, 165, 32, 0.3);
+            position: relative;
+            text-transform: none;
+        }
+
+        .hero-text-roi h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), transparent);
+            border-radius: 2px;
+        }
+        
+        .hero-text-roi p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.15em;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            color: var(--primary-color);
+            text-align: left;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .hero-text-roi p strong {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        .benefits-roi {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+        }
+        
+        .benefits-roi li {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            background: rgba(8, 77, 110, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-blue);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .benefits-roi li:hover {
+            transform: translateX(10px);
+            background: rgba(8, 77, 110, 0.5);
+            border-left-color: var(--secondary-color);
+            box-shadow: 0 8px 30px rgba(218, 165, 32, 0.2);
+        }
+
+        .benefits-roi li:nth-child(1) { animation-delay: 0.4s; }
+        .benefits-roi li:nth-child(2) { animation-delay: 0.6s; }
+        .benefits-roi li:nth-child(3) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .check-icon-roi {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-blue), #0052cc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+            position: relative;
+        }
+
+        .check-icon-roi::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+        
+        .check-icon-roi::after {
+            content: "✓";
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .benefit-content-roi h3 {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-transform: none;
+        }
+        
+        .benefit-content-roi p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.98em;
+            color: var(--text-light-gray);
+            margin: 0;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        .hero-image-roi {
+            text-align: center;
+            animation: fadeInRight 1s ease-out 0.4s both;
+            position: relative;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .image-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-blue));
+            border-radius: 15px;
+            opacity: 0.3;
+            filter: blur(20px);
+            z-index: -1;
+        }
+        
+        .hero-image-roi img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .hero-image-roi img:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 25px 80px rgba(218, 165, 32, 0.4);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 60px;
+            padding: 40px 20px;
+            background: rgba(8, 77, 110, 0.4);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(218, 165, 32, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(218, 165, 32, 0.3);
+        }
+
+        .stat-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+            color: var(--text-light-gray);
+            font-weight: 500;
+        }
+        
+        .form-section-roi {
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-container-roi {
+            background: linear-gradient(135deg, rgba(8, 77, 110, 0.9), rgba(10, 90, 125, 0.9));
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .form-container-roi::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-blue), var(--secondary-color));
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+            border-radius: 20px 20px 0 0;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+        
+        .form-container-roi h2 {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--secondary-color);
+            font-weight: 800;
+            text-shadow: 0 2px 20px rgba(218, 165, 32, 0.3);
+            text-transform: none;
+        }
+        
+        .form-container-roi > p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            text-align: center;
+            line-height: 1.7;
+            color: var(--primary-color);
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .form-trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light-gray);
+            font-size: 0.9em;
+        }
+
+        .trust-badge::before {
+            content: '🔒';
+            font-size: 1.2em;
+        }
+        
+        .form-container-roi form label {
+            font-family: 'Inter', sans-serif;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1em;
+            color: var(--primary-color);
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .form-container-roi form input[type="text"],
+        .form-container-roi form input[type="email"],
+        .form-container-roi form input[type="tel"] {
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+            padding: 18px 16px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 1em;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333;
+            box-sizing: border-box;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .form-container-roi form input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(218, 165, 32, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .form-container-roi form input::placeholder {
+            color: #888;
+        }
+        
+        .form-container-roi form button[type="submit"] {
+            font-family: 'Urbanist', sans-serif;
+            border: none;
+            padding: 20px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.15em;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            background: linear-gradient(135deg, var(--secondary-color), #c99412);
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.4);
+            position: relative;
+            overflow: hidden;
+            white-space: normal;
+            line-height: 1.3;
+        }
+
+        .form-container-roi form button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .form-container-roi form button[type="submit"]:hover::before {
+            left: 100%;
+        }
+
+        .form-container-roi form button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(218, 165, 32, 0.6);
+        }
+
+        .form-container-roi form button[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+
+        .form-container-roi form button[type="submit"]:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .privacy-note {
+            color: var(--text-light-gray);
+            font-size: 12px;
+            margin-top: 25px;
+            line-height: 1.6;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .privacy-note a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+            transition: opacity 0.3s ease;
+        }
+
+        .privacy-note a:hover {
+            opacity: 0.8;
+        }
+        
+        .footer-section {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-light-gray);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95em;
+        }
+
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(8, 77, 110, 0.3);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-proof-text {
+            font-size: 0.9em;
+            color: var(--text-light-gray);
+        }
+
+        .social-proof-stars {
+            color: var(--secondary-color);
+            font-size: 1.2em;
+            letter-spacing: 2px;
+        }
+
+        .trusted-tools {
+            margin-top: 30px;
+            padding: 25px 20px;
+            background: rgba(8, 77, 110, 0.3);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(218, 165, 32, 0.2);
+        }
+
+        .trusted-title {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: none;
+            letter-spacing: 0.5px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            justify-items: stretch;
+        }
+
+        .tool-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: var(--primary-color);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tool-badge:hover {
+            background: rgba(218, 165, 32, 0.2);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 992px) {
+            .hero-content-roi {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-image-roi {
+                order: -1;
+            }
+            .hero-text-roi h1,
+            .hero-text-roi p {
+                text-align: center;
+            }
+            .hero-text-roi h1::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .benefits-roi li {
+                justify-content: flex-start;
+            }
+            .hero-image-roi img {
+                max-width: 80%;
+            }
+            .stats-bar {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .header-logo {
+                padding: 30px 0;
+            }
+            .header-logo img {
+                max-width: 200px;
+            }
+            .hero-section-roi {
+                padding: 40px 15px 60px;
+            }
+            .hero-text-roi h1 {
+                font-size: 2em;
+            }
+            .hero-text-roi p {
+                font-size: 1em;
+            }
+            .benefits-roi li {
+                padding: 15px;
+                gap: 15px;
+            }
+            .benefit-content-roi h3 {
+                font-size: 1.1em;
+            }
+            .check-icon-roi {
+                width: 32px;
+                height: 32px;
+            }
+            .form-section-roi {
+                padding: 60px 15px;
+            }
+            .form-container-roi {
+                padding: 40px 25px;
+            }
+            .form-container-roi h2 {
+                font-size: 2em;
+            }
+            .form-container-roi > p {
+                font-size: 1em;
+            }
+            .form-trust-badges {
+                gap: 15px;
+            }
+            .trust-badge {
+                font-size: 0.85em;
+            }
+            .stat-number {
+                font-size: 2em;
+            }
+            .stat-label {
+                font-size: 0.85em;
+            }
+            .floating-shape {
+                display: none;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+    
+    <div class="header-logo">
+        <img src="https://redattolab.com.br/wp-content/uploads/2025/09/RedattoLAB-400-x-150-px.png" alt="Logo RedattoLAB">
+    </div>
+
+    <section class="hero-section-roi">
+        <div class="container">
+            <div class="hero-content-roi">
+                <div class="hero-text-roi">
+                    <h1>📈 Descubra o ROI real do seu marketing imobiliário e multiplique suas vendas</h1>
+                    <p>Sua imobiliária está perdendo dinheiro com <strong>marketing digital sem estratégia</strong>? Descubra exatamente quanto cada lead custa e quanto retorno você está tendo. Nossa <strong>calculadora de ROI especializada</strong> revela o potencial real da sua <strong>captação de leads imobiliários</strong> e como <strong>aumentar suas conversões</strong> no mercado.</p>
+                    
+                    <ul class="benefits-roi">
+                        <li>
+                            <div class="check-icon-roi"></div>
+                            <div class="benefit-content-roi">
+                                <h3>ROI transparente e mensurável</h3>
+                                <p>Vá além dos números vazios. Com <strong>mais de 10 anos de experiência internacional</strong>, mostramos a rentabilidade real de cada lead e imóvel. Otimize seus investimentos em <strong>Google Ads e Meta Ads</strong> para conversões que realmente importam.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="check-icon-roi"></div>
+                            <div class="benefit-content-roi">
+                                <h3>Autoridade que atrai clientes premium</h3>
+                                <p>Posicione sua marca como <strong>referência no mercado imobiliário</strong>. Nossa metodologia internacional aumenta seu valor percebido e atrai <strong>clientes qualificados</strong> que realmente fecham negócio.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="check-icon-roi"></div>
+                            <div class="benefit-content-roi">
+                                <h3>Estratégias focadas em conversão</h3>
+                                <p>Identifique exatamente onde seu <strong>funil de vendas</strong> está vazando dinheiro. Receba insights estratégicos baseados em <strong>expertise internacional</strong> para transformar mais leads em vendas fechadas e deixar a concorrência para trás.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hero-image-roi">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80" alt="Dashboard com métricas de marketing digital - ROI, CPL e análise de dados">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">+10</span>
+                    <span class="stat-label">anos de experiência</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Internacional</span>
+                    <span class="stat-label">expertise global</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">foco em conversão</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section-roi">
+        <div class="form-container-roi">
+            <h2>Análise profissional gratuita do seu ROI em marketing imobiliário</h2>
+            <p>Preencha os dados abaixo e receba <strong>acesso imediato</strong> à calculadora exclusiva. Descubra quanto dinheiro você pode estar perdendo e como <strong>maximizar o retorno</strong> de cada real investido em marketing digital.</p>
+            
+            <div class="form-trust-badges">
+                <div class="trust-badge">Dados 100% seguros</div>
+                <div class="trust-badge">Acesso imediato</div>
+                <div class="trust-badge">Sem compromisso</div>
+            </div>
+            
+            <!-- Iframe oculto para receber o envio do Brevo -->
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="console.log('Iframe carregado')"></iframe>
+            
+            <!-- Formulário Brevo corrigido -->
+            <form action="https://7c51e880.sibforms.com/serve/MUIFAEO8atPDK4jOn83n46ve8dyjsv5wXG4kh3sE-WmnasH3UHjaWL78UIXjyDk-Y-_f8gsuy7IzGIfH25Swp6H-jWizB_X1umchQg9K5yUsvh-cbw52b0lx8T6-BapkcJwIczfMT1F71BQ8wfv0E2UAq2tDSY90xA37HLAZYoIi2IyyRO2qot_cHrtpfmCj3tWEVy5qvrbcoGRsUw==" 
+                  method="POST" 
+                  id="lead-form"
+                  target="hidden_iframe">
+                
+                <div class="input-wrapper">
+                    <input type="text" name="NOME" placeholder="Seu Nome Completo" required>
+                </div>
+                <div class="input-wrapper">
+                    <input type="email" name="EMAIL" placeholder="Seu Melhor E-mail" required>
+                </div>
+                <div class="input-wrapper">
+                    <input type="tel" name="CONT_WHATSAPP" placeholder="WhatsApp (com DDD)">
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" name="EMPRESA" placeholder="Nome da Sua Imobiliária">
+                </div>
+                
+                <!-- Campos ocultos necessários -->
+                <input type="hidden" name="email_address_check" value="">
+                <input type="hidden" name="locale" value="pt">
+                
+                <button type="submit" id="submit-btn">Acessar a calculadora agora</button>
+                
+                <div class="trusted-tools">
+                    <p class="trusted-title">💎 Tecnologia enterprise em cada estratégia</p>
+                    <div class="tools-grid">
+                        <div class="tool-badge">Adobe Creative Cloud</div>
+                        <div class="tool-badge">Canva Pro</div>
+                        <div class="tool-badge">HubSpot</div>
+                        <div class="tool-badge">RD Station</div>
+                        <div class="tool-badge">Google Analytics 4</div>
+                        <div class="tool-badge">Search Console</div>
+                        <div class="tool-badge">Meta Ads Manager</div>
+                        <div class="tool-badge">Google Ads</div>
+                        <div class="tool-badge">Claude AI</div>
+                        <div class="tool-badge">Semrush</div>
+                    </div>
+                </div>
+                
+                <div class="privacy-note">
+                    Ao enviar este formulário, você concorda com a nossa <a href="#">Política de Privacidade</a>. Garantimos que seus dados serão usados exclusivamente para a entrega do conteúdo solicitado e para o envio de comunicações relevantes sobre o mercado imobiliário. Você poderá se descadastrar a qualquer momento.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="footer-section">
+        <div class="container">
+            <p>&copy; 2025 RedattoLAB. Todos os direitos reservados.</p>
+        </div>
+    </section>
+
+    <script>
+        // Script CORRIGIDO - Envio real para Brevo via iframe
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Script inicializado');
+            
+            var form = document.getElementById('lead-form');
+            var btn = document.getElementById('submit-btn');
+            var iframe = document.getElementById('hidden_iframe');
+            
+            if (!form || !btn) {
+                console.error('❌ Formulário ou botão não encontrado!');
+                return;
+            }
+            
+            var originalText = btn.textContent;
+            var formSubmitted = false;
+            
+            // Quando o formulário é enviado
+            form.addEventListener('submit', function(e) {
+                // NÃO previne - deixa enviar normalmente para o iframe
+                console.log('📤 Enviando dados para o Brevo via iframe...');
+                
+                formSubmitted = true;
+                
+                // Feedback visual imediato
+                btn.disabled = true;
+                btn.textContent = '⏳ Enviando para Brevo...';
+                btn.style.opacity = '0.7';
+            });
+            
+            // Quando o iframe carrega (resposta do Brevo)
+            iframe.addEventListener('load', function() {
+                if (formSubmitted) {
+                    console.log('✅ Brevo respondeu! Dados enviados com sucesso');
+                    
+                    // Atualiza o botão
+                    btn.textContent = '✓ Dados enviados! Abrindo calculadora...';
+                    btn.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                    
+                    // Aguarda 1 segundo e abre a calculadora
+                    setTimeout(function() {
+                        console.log('🚀 Abrindo calculadora...');
+                        window.open('https://landing-page-calc-rio-199004.vercel.app/', '_blank');
+                        
+                        // Reseta o formulário após 2 segundos
+                        setTimeout(function() {
+                            form.reset();
+                            btn.disabled = false;
+                            btn.textContent = originalText;
+                            btn.style.background = '';
+                            btn.style.opacity = '';
+                            formSubmitted = false;
+                            console.log('🔄 Formulário resetado');
+                        }, 2000);
+                    }, 1000);
+                }
+            });
+        });
+
+        // Animação suave ao scroll
+        var observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.benefit-content-roi, .stat-item').forEach(function(el) {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
